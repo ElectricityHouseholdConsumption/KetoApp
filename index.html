@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KetoPlanner - מתכנן ארוחות קטוגני</title>
+    <meta name="description" content="אפליקציה חכמה ומתקדמת לתכנון ארוחות בדיאטה קטוגנית.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>KetoPlanner<span class="dot">.</span></h1>
+            <p>תכנן את היום המושלם שלך - עתיר שומן ודל פחמימות.</p>
+        </header>
+
+        <main class="app-main">
+            <section class="planner-section">
+                <!-- Circular Plate Area -->
+                <div class="orbit-container" id="orbit-container">
+                    <div class="white-plate" id="meal-plate" aria-label="Drop ingredients here">
+                        <div class="plate-placeholder" id="plate-placeholder">
+                            <p>גרור לכאן</p>
+                        </div>
+                        <ul class="plate-items" id="plate-items">
+                            <!-- Dropped items go here -->
+                        </ul>
+                    </div>
+                    <!-- Ingredients will orbit around the plate rendered by JS -->
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-add-history" class="btn-primary">שמור ארוחה בהיסטוריה</button>
+                    <div class="view-toggles">
+                        <button id="btn-ingredients" class="toggle-btn active">מרכיבים</button>
+                        <button id="btn-meals" class="toggle-btn">ארוחות מובנות</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar-section">
+                <div class="catalog-header">
+                    <h2>תפריט מקושר</h2>
+                    <input type="text" id="search-input" placeholder="חיפוש מהיר..." aria-label="חיפוש">
+                </div>
+
+                <div class="macro-calculator" id="macro-calculator">
+                    <h2>סה"כ מאקרו (בצלחת)</h2>
+                    <div class="macro-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="total-net-carbs">0g</span>
+                            <span class="stat-label">פחמימות נטו</span>
+                            <div class="progress-bar">
+                                <div class="progress fill-accent" id="bar-carbs" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="total-fat">0g</span>
+                            <span class="stat-label">שומן</span>
+                            <div class="progress-bar">
+                                <div class="progress fill-primary" id="bar-fat" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="total-protein">0g</span>
+                            <span class="stat-label">חלבון</span>
+                            <div class="progress-bar">
+                                <div class="progress fill-secondary" id="bar-protein" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="total-calories">0</span>
+                            <span class="stat-label">קלוריות</span>
+                        </div>
+                    </div>
+
+                    <div class="keto-ratio">
+                        <h3>יחס קטו</h3>
+                        <div class="ratio-display">
+                            <span id="ratio-fat">0%</span> שומן / <span id="ratio-protein">0%</span> חלבון / <span
+                                id="ratio-carbs">0%</span> פחמימות
+                        </div>
+                        <div class="ratio-bar">
+                            <div id="ratio-bar-fat" style="width: 0%;" class="bg-primary"></div>
+                            <div id="ratio-bar-protein" style="width: 0%;" class="bg-secondary"></div>
+                            <div id="ratio-bar-carbs" style="width: 0%;" class="bg-accent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="meal-history-panel">
+                    <h2>היסטוריית ארוחות</h2>
+                    <ul id="history-list" class="history-list">
+                        <!-- History items -->
+                        <div style="color: var(--text-muted); text-align: center; padding: 2rem 0;">אין ארוחות שמורות
+                            היום</div>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
